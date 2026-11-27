@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#03050f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cinzel:wght@400;500&display=swap" rel="stylesheet">
+<title>28.08</title>
+<style>
+:root{--bg:#03050f;--ink:#eee6f4;--gold:#8551d4;
+--sans:"Helvetica Neue",Inter,Helvetica,Arial,system-ui,sans-serif;
+--serif:Cinzel,Georgia,"Times New Roman",serif;
+--hand:Caveat,"Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;overflow:hidden;-webkit-font-smoothing:antialiased}
+.screen{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility 0s linear .9s}
+.screen.active{opacity:1;visibility:visible;transition:opacity .9s ease}
+
+/* opening */
+#opening{z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2rem;
+background:radial-gradient(ellipse 90% 70% at 50% 115%,#10193a 0%,#070b1d 50%,#02030a 100%);
+transition:opacity .4s ease,visibility 0s linear .4s}
+#opening.active{transition:opacity .6s ease}
+#stars{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--t) ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.12}to{opacity:.8}}
+#opening>*:not(#stars){position:relative}
+.intro{font-family:var(--serif);font-size:.8rem;letter-spacing:.2em;opacity:.6}
+.date{font-family:var(--serif);font-weight:400;font-size:clamp(4.6rem,21vw,12.5rem);line-height:1;letter-spacing:.05em;margin:.12em 0 .08em;padding-left:.05em}
+.sub{font-family:var(--serif);font-size:.85rem;letter-spacing:.28em;color:var(--gold);margin-bottom:3.4rem}
+.btn{background:transparent;color:var(--ink);border:1px solid rgba(243, 230, 244, 0.3);font:400 .72rem var(--serif);letter-spacing:.34em;text-transform:uppercase;
+padding:.95rem 1.7rem .95rem 2.04rem;cursor:pointer;transition:border-color .3s,color .3s,background .3s}
+.btn:hover{border-color:var(--gold);color:var(--gold);background:rgba(232, 122, 192, 0.06)}
+.btn:focus-visible{outline:1px solid var(--gold);outline-offset:4px}
+.btn.small{font-size:.64rem;padding:.7rem 1.2rem .7rem 1.5rem;border-color:rgba(240, 230, 244, 0.2)}
+
+/* fireworks */
+#show{z-index:1;background:var(--bg)}
+#fx{display:block;width:100%;height:100%}
+#tagline{position:absolute;top:max(1.6rem,env(safe-area-inset-top));left:0;right:0;text-align:center;padding:0 1.5rem;
+font-family:var(--serif);font-size:.74rem;letter-spacing:.24em;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+#tagline.on{opacity:.5}
+
+/* letter: written straight onto the background, no card */
+#letter{z-index:2;overflow-y:auto;display:flex;padding:max(1.5rem,env(safe-area-inset-top)) 1.5rem max(1.5rem,env(safe-area-inset-bottom));
+background: url("assets/letter-background.jpg") center/cover no-repeat;
+transition:opacity 1.6s ease,visibility 0s linear 1.6s}
+#letter.active{transition:opacity 1.6s ease}
+.wrap{margin:auto;width:100%;max-width:44rem;display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1.5rem 0}
+/* Letter text colours are set for the light background image. */
+.card {
+    width: 100%;
+    font-family: var(--hand);
+    text-shadow: none;
+}
+
+.eyebrow {
+    font-family: var(--hand);
+    font-weight: 500;
+    font-size: clamp(1.3rem, 4vw, 1.7rem);
+    letter-spacing: .06em;
+    color: #806087;
+}
+
+h1 {
+    font-family: var(--hand);
+    font-weight: 700;
+    font-size: clamp(2.8rem, 10vw, 4.6rem);
+    line-height: 1.05;
+    letter-spacing: .01em;
+    margin: .3rem 0 1.2rem;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+    color: #49304f;
+}
+
+.body {
+    font-family: var(--hand);
+    font-weight: 500;
+    font-size: clamp(1.9rem, 6vw, 2.8rem);
+    line-height: 1.35;
+    white-space: pre-line;
+    color: #302a31;
+    max-width: none;
+}
+
+.sign {
+    font-family: var(--hand);
+    font-weight: 700;
+    font-size: clamp(2rem, 6.5vw, 3rem);
+    margin-top: 1.8rem;
+    color: #49304f;
+    transform: rotate(-2deg);
+    transform-origin: left center;
+}
+
+.reveal {
+    opacity: 0;
+}
+#letter.active .reveal{animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*.35s + .7s)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+/* keep the tilted lines tilted after the reveal animation */
+#letter.active h1.reveal{animation-name:riseTiltH}
+#letter.active .sign.reveal{animation-name:riseTiltS}
+@keyframes riseTiltH{from{opacity:0;transform:translateY(10px) rotate(-1.5deg)}to{opacity:1;transform:rotate(-1.5deg)}}
+@keyframes riseTiltS{from{opacity:0;transform:translateY(10px) rotate(-2deg)}to{opacity:1;transform:rotate(-2deg)}}
+
+@media (prefers-reduced-motion:reduce){
+.star{animation:none;opacity:.4}
+.screen,#opening,#letter{transition-duration:.01s}
+.reveal,#letter.active .reveal{animation:none;opacity:1}
+}
+</style>
+</head>
+<body>
+
+<section id="opening" class="screen active">
+  <div id="stars" aria-hidden="true"></div>
+  <p class="intro">A day to always celebrate</p>
+  <h2 class="date">28th</h2>
+  <p class="sub">Another month of us</p>
+  <button class="btn" id="begin" type="button">Begin</button>
+</section>
+
+<section id="show" class="screen" aria-label="Fireworks">
+  <canvas id="fx"></canvas>
+  <p id="tagline">For every moment we spend and the more to come</p>
+</section>
+
+<section id="letter" class="screen">
+  <div class="wrap">
+    <article class="card">
+      <p class="eyebrow reveal" style="--i:0">28.08 · Always</p>
+      <h1 class="reveal" style="--i:1">To my gorgeous princess .</h1>
+      <!-- EDIT YOUR LETTER HERE (line breaks are kept) -->
+      <p class="body reveal" style="--i:2">I'm so lucky to have met you in this lifetime, and even luckier to be able to call you my partner. I genuinely love you with every minuscule part of my being. I love the time we've spent together, and I cherish all the memorable moments we've shared. I hope we get to make so many more of them together.</p>
+      <p class="sign reveal" style="--i:3">With love, always.</p>
+    </article>
+    <button class="btn small reveal" id="again" style="--i:4" type="button">Watch again</button>
+  </div>
+</section>
+
+<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);
+const cv=$('fx'),ctx=cv.getContext('2d'),music=$('music');
+const scr={opening:$('opening'),show:$('show'),letter:$('letter')};
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const R=Math.random,TAU=Math.PI*2;
+const PAL={gold:[44,100,64],pink:[330,95,67],blue:[213,100,62],purple:[275,90,68],teal:[174,85,56],white:[210,25,96]};
+let W=0,H=0,M=0,G=1,Q=1,DPR=1;
+let ps=[],rk=[],fl=[],amb={h:0,s:0,a:0};
+let sched=[],si=0,elapsed=0,last=0,raf=0,running=false,ending=false,guard=0,runId=0;
+
+/* ---------- setup ---------- */
+function resize(){
+  DPR=Math.min(window.devicePixelRatio||1,2);W=innerWidth;H=innerHeight;M=Math.min(W,H);
+  cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);ctx.setTransform(DPR,0,0,DPR,0,0);
+  G=M/800;Q=Math.max(.5,Math.min(1.1,Math.sqrt(W*H)/950))*(RM?.55:1);
+  ctx.fillStyle='#03050f';ctx.fillRect(0,0,W,H);
+}
+addEventListener('resize',()=>{if(W!==innerWidth||H!==innerHeight)resize();});
+
+(function stars(){
+  const f=document.createDocumentFragment();
+  for(let i=0;i<80;i++){
+    const s=document.createElement('i'),z=R();
+    s.className='star';
+    s.style.cssText='left:'+(R()*100)+'%;top:'+(R()*100)+'%;width:'+(1+z*1.4)+'px;height:'+(1+z*1.4)+'px;--t:'+(2+R()*4)+'s;animation-delay:-'+(R()*5)+'s';
+    f.appendChild(s);
+  }
+  $('stars').appendChild(f);
+})();
+
+/* ---------- particles ---------- */
+const shade=(c,j)=>'hsl('+((c[0]+(R()-.5)*16)|0)+','+c[1]+'%,'+((c[2]+(R()-.5)*(j||14))|0)+'%)';
+function add(x,y,vx,vy,c,o){
+  if(ps.length>3800)return;
+  ps.push({x:x,y:y,px:x,py:y,vx:vx,vy:vy,c:c,d:o.d,g:o.g,dec:o.dec,s:o.s,tw:!!o.tw,cr:!!o.cr,l:1});
+}
+function crack(p){
+  for(let i=0;i<4;i++)add(p.x,p.y,(R()-.5)*3.4,(R()-.5)*3.4,'hsl(48,100%,92%)',{d:.9,g:.03,dec:.06+R()*.04,s:1.2,tw:1});
+}
+function sphere(x,y,n,v,c,o,jit){
+  for(let i=n;i--;){
+    const a=R()*TAU,z=R()*2-1,k=Math.sqrt(1-z*z),s=v*(.95+R()*.08);
+    add(x,y,Math.cos(a)*k*s,Math.sin(a)*k*s,shade(c,jit),o);
+  }
+}
+function burst(x,y,type,c,size){
+  const Rr=size*Math.max(.3*M,.2*W),n=k=>Math.round(k*Q);
+  fl.push({x:x,y:y,r:Rr*.6,l:1});
+  if(!RM){amb.h=c[0];amb.s=c[1];amb.a=Math.max(amb.a,Math.min(.5,.2*size));}
+  let i,d,v;
+  switch(type){
+    case 'peony':
+      d=.965;v=Rr*(1-d);
+      sphere(x,y,n(170),v,c,{d:d,g:.03,dec:.009+R()*.004,s:2});
+      break;
+    case 'chrys':{
+      d=.968;v=Rr*(1-d);
+      const c2=[c[0]+35,100,72];
+      sphere(x,y,n(150),v,c,{d:d,g:.025,dec:.0075+R()*.004,s:1.7,tw:1});
+      sphere(x,y,n(90),v*.58,c2,{d:.962,g:.025,dec:.009+R()*.004,s:1.6,tw:1});
+      sphere(x,y,n(30),v*.25,PAL.white,{d:.95,g:.02,dec:.012,s:2});
+      break;}
+    case 'willow':
+      d=.955;v=Rr*(1-d);c=PAL.gold;
+      for(i=n(105);i--;){
+        const a=R()*TAU,s=v*(.55+R()*.45);
+        add(x,y,Math.cos(a)*s,Math.sin(a)*s,shade(c,10),{d:d,g:.02,dec:.0042+R()*.0016,s:1.6,tw:1});
+      }
+      break;
+    case 'ring':{
+      d=.965;v=Rr*(1-d);
+      const tilt=.45+R()*.55,rot=R()*TAU,cr=Math.cos(rot),sr=Math.sin(rot);
+      [[n(74),1],[n(40),.55]].forEach(L=>{
+        for(i=0;i<L[0];i++){
+          const a=i/L[0]*TAU,px=Math.cos(a),py=Math.sin(a)*tilt;
+          add(x,y,(px*cr-py*sr)*v*L[1],(px*sr+py*cr)*v*L[1],shade(c,8),{d:d,g:.015,dec:.011,s:2.1});
+        }
+      });
+      break;}
+    case 'crackle':
+      d=.962;v=Rr*(1-d);
+      for(i=n(110);i--;){
+        const a=R()*TAU,z=R()*2-1,k=Math.sqrt(1-z*z),s=v*(.9+R()*.12);
+        add(x,y,Math.cos(a)*k*s,Math.sin(a)*k*s,shade(c),{d:d,g:.03,dec:.012+R()*.003,s:1.9,cr:R()<.4});
+      }
+      break;
+    case 'heart':
+      d=.965;v=Rr*(1-d)*1.05;
+      [[n(96),1],[n(48),.55]].forEach(L=>{
+        for(i=0;i<L[0];i++){
+          const t=i/L[0]*TAU,hx=16*Math.pow(Math.sin(t),3),
+          hy=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);
+          add(x,y,hx/16.5*v*L[1],-(hy+2)/16.5*v*L[1],shade(c,8),{d:d,g:.008,dec:.0105,s:2.2,tw:1});
+        }
+      });
+      break;
+  }
+}
+
+/* ---------- the show ---------- */
+function E(T,x,ty,type,c,size){
+  const dur=(700+(1-ty)*750)|0,t0=Math.max(0,T-dur);
+  sched.push({t:t0,f:()=>{
+    const fx=W<H?.5+(x-.5)*.6:x;
+    rk.push({x0:fx*W+(R()-.5)*W*.05,tx:fx*W,x:0,y0:H+8,y:H+8,px:0,py:0,ty:ty*H,t:0,dur:dur,type:type,col:c,size:size});
+    const r=rk[rk.length-1];r.x=r.x0;r.px=r.x0;r.py=r.y0;
+  }});
+}
+function buildSched(){
+  sched=[];const P=PAL;
+  // opening: one large golden firework in the centre
+  E(1200,.5,.30,'chrys',P.gold,1.15);
+  // early: pink and blue from opposite sides
+  E(2200,.2,.36,'peony',P.pink,1.0);  E(2450,.8,.36,'peony',P.blue,1.0);
+  // middle: overlapping patterns
+  E(3300,.32,.30,'ring',P.purple,1.0); E(3600,.7,.28,'willow',P.gold,1.1);
+  E(4300,.5,.26,'crackle',P.teal,1.05);E(4600,.22,.38,'heart',P.pink,1.0);
+  E(4800,.82,.40,'chrys',P.blue,1.0);
+  // build-up: faster and bigger
+  E(5500,.4,.24,'peony',P.gold,1.15);  E(5700,.68,.30,'ring',P.pink,1.1);
+  E(5850,.15,.30,'crackle',P.blue,1.1);E(6400,.3,.26,'chrys',P.purple,1.2);
+  E(6550,.75,.24,'peony',P.teal,1.15); E(6700,.5,.30,'willow',P.gold,1.25);
+  E(6850,.1,.40,'peony',P.pink,1.1);   E(6950,.9,.40,'ring',P.blue,1.1);
+  // finale: everything across the screen at once
+  E(8000,.5,.27,'chrys',P.gold,1.55);  E(8050,.2,.33,'chrys',P.pink,1.3);
+  E(8100,.8,.33,'chrys',P.blue,1.3);   E(8150,.35,.20,'peony',P.white,1.25);
+  E(8200,.65,.20,'peony',P.white,1.25);E(8250,.08,.42,'crackle',P.gold,1.1);
+  E(8300,.92,.42,'crackle',P.gold,1.1);E(8400,.5,.42,'heart',P.pink,1.35);
+  E(8800,.3,.25,'willow',P.gold,1.3);  E(8850,.7,.25,'willow',P.gold,1.3);
+  E(9000,.5,.30,'ring',P.white,1.1);
+  sched.sort((a,b)=>a.t-b.t);
+  if(RM)sched=sched.filter((e,i)=>i%2===0);
+  sched.push({t:600,f:()=>$('tagline').classList.add('on')});
+  sched.push({t:8800,f:()=>$('tagline').classList.remove('on')});
+  sched.sort((a,b)=>a.t-b.t);
+}
+
+function frame(now){
+  raf=requestAnimationFrame(frame);
+  if(!last)last=now;
+  const ms=Math.min(Math.max(now-last,0),50);last=now;
+  const dt=ms/16.667;elapsed+=ms;
+  while(si<sched.length&&sched[si].t<=elapsed)sched[si++].f();
+
+  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+  ctx.fillStyle='rgba(3,5,15,'+(1-Math.pow(1-.2,dt)).toFixed(3)+')';
+  ctx.fillRect(0,0,W,H);
+  ctx.globalCompositeOperation='lighter';ctx.lineCap='round';
+
+  if(amb.a>.012){
+    ctx.globalAlpha=amb.a*.3;ctx.fillStyle='hsl('+amb.h+','+amb.s+'%,45%)';ctx.fillRect(0,0,W,H);
+    amb.a*=Math.pow(.9,dt);
+  }
+  for(let i=fl.length;i--;){
+    const f=fl[i];f.l-=.07*dt;
+    if(f.l<=0){fl.splice(i,1);continue;}
+    const r=f.r*(.35+.65*(1-f.l)),g=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,r);
+    g.addColorStop(0,'rgba(255,248,230,1)');g.addColorStop(.25,'rgba(255,230,190,.45)');g.addColorStop(1,'rgba(255,200,150,0)');
+    ctx.globalAlpha=f.l;ctx.fillStyle=g;ctx.fillRect(f.x-r,f.y-r,r*2,r*2);
+  }
+  for(let i=rk.length;i--;){
+    const r=rk[i];
+    r.t+=ms;const p=Math.min(r.t/r.dur,1),e=1-Math.pow(1-p,2.4);
+    r.px=r.x;r.py=r.y;r.x=r.x0+(r.tx-r.x0)*e;r.y=r.y0+(r.ty-r.y0)*e;
+    for(let k=0;k<2;k++)add(r.x+(R()-.5)*2,r.y,(R()-.5)*.7,R()*.8+.2,'hsl('+((38+R()*14)|0)+',100%,'+((72+R()*20)|0)+'%)',{d:.95,g:.02,dec:.045+R()*.03,s:1.4,tw:1});
+    ctx.globalAlpha=1;ctx.strokeStyle='#fff6e0';ctx.lineWidth=2.4;
+    ctx.beginPath();ctx.moveTo(r.px,r.py);ctx.lineTo(r.x,r.y);ctx.stroke();
+    if(p>=1){rk.splice(i,1);burst(r.x,r.y,r.type,r.col,r.size);}
+  }
+  const wq=Math.min(1,Q+.1);let j=0;
+  for(let i=0;i<ps.length;i++){
+    const p=ps[i];
+    p.px=p.x;p.py=p.y;
+    const k=Math.pow(p.d,dt);
+    p.vx*=k;p.vy=p.vy*k+p.g*G*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=p.dec*dt;
+    if(p.l<=0){if(p.cr)crack(p);continue;}
+    let a=Math.min(1,p.l*1.8);
+    if(p.tw&&p.l<.6&&R()<.4)a*=.15;
+    ctx.globalAlpha=a;ctx.strokeStyle=p.c;ctx.lineWidth=Math.max(.6,p.s*(.55+.45*p.l)*wq);
+    ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke();
+    ps[j++]=p;
+  }
+  ps.length=j;
+
+  if(!ending&&elapsed>sched[sched.length-1].t&&((elapsed>10800&&ps.length<40)||elapsed>12800))finish();
+}
+
+/* ---------- flow ---------- */
+function stopLoop(){running=false;cancelAnimationFrame(raf);ps.length=0;rk.length=0;fl.length=0;amb.a=0;}
+function playMusic(){
+  try{music.currentTime=0;music.volume=.55;const p=music.play();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+}
+function start(){
+  const id=++runId;
+  stopLoop();resize();buildSched();
+  si=0;elapsed=0;last=0;ending=false;running=true;
+  scr.show.classList.add('active');scr.opening.classList.remove('active');scr.letter.classList.remove('active');
+  playMusic();
+  raf=requestAnimationFrame(frame);
+  clearTimeout(guard);guard=setTimeout(()=>{if(id===runId)finish();},17000); // never get stuck
+}
+function finish(){
+  if(ending)return;ending=true;clearTimeout(guard);
+  const id=runId;
+  scr.letter.classList.add('active');
+  setTimeout(()=>{if(id===runId)stopLoop();},1800);
+}
+function replay(){
+  runId++;clearTimeout(guard);stopLoop();
+  $('tagline').classList.remove('on');
+  try{music.pause();music.currentTime=0;}catch(e){}
+  scr.letter.classList.remove('active');scr.show.classList.remove('active');scr.opening.classList.add('active');
+  $('begin').focus({preventScroll:true});
+}
+$('begin').addEventListener('click',start);
+$('again').addEventListener('click',replay);
+resize();
+})();
+</script>
+</body>
+</html>
