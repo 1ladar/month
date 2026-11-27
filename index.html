@@ -45,7 +45,7 @@ font-family:var(--serif);font-size:.74rem;letter-spacing:.24em;opacity:0;transit
 
 /* letter: written straight onto the background, no card */
 #letter{z-index:2;overflow-y:auto;display:flex;padding:max(1.5rem,env(safe-area-inset-top)) 1.5rem max(1.5rem,env(safe-area-inset-bottom));
-background: url("assets/letter-background.jpg") center/cover no-repeat;
+background: url("./letter-background.jpg") center/cover no-repeat;
 transition:opacity 1.6s ease,visibility 0s linear 1.6s}
 #letter.active{transition:opacity 1.6s ease}
 .wrap{margin:auto;width:100%;max-width:44rem;display:flex;flex-direction:column;align-items:center;gap:2rem;padding:1.5rem 0}
@@ -142,7 +142,7 @@ h1 {
   </div>
 </section>
 
-<audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+<audio id="music" src="./music.mp3" loop preload="auto"></audio>
 
 <script>
 (()=>{
